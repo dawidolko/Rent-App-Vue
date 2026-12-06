@@ -1,6 +1,7 @@
 <script setup>
 import Header from "./components/Header.vue";
 import Main from "./components/Main.vue";
+import SupportLinks from "./components/SupportLinks.vue";
 </script>
 
 <template>
@@ -12,6 +13,7 @@ import Main from "./components/Main.vue";
   <Header />
   <Main />
   <footer class="site-footer">
+    <SupportLinks />
     <p>
       Rent App — a demonstration project by
       <a href="https://dawidolko.pl" rel="noopener noreferrer" target="_blank">Dawid Olko</a>.

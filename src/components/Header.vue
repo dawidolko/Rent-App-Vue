@@ -13,6 +13,9 @@
       <a href="tel:+48696501890" class="header__menu__phone"
         >+48 696 501 890</a
       >
+      <div class="header__support">
+        <NavSupport />
+      </div>
       <button class="header__menu__button header__menu__button--outlined" aria-label="Favourites">
         <img src="./icons/like.svg" alt="" width="24" height="24" />
       </button>
@@ -25,10 +28,12 @@
 
 <script>
 import SideMenu from "./subforms/SideMenu.vue";
+import NavSupport from "./NavSupport.vue";
 
 export default {
   components: {
     SideMenu,
+    NavSupport,
   },
   data() {
     return {

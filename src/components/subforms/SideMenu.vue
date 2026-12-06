@@ -1,4 +1,6 @@
 <script setup>
+import NavSupport from "../NavSupport.vue";
+
 defineProps({
   closeMenu: {
     required: true,
@@ -147,6 +149,7 @@ defineProps({
           </p>
         </div>
       </div>
+      <NavSupport menu />
       <hr />
       <div class="side-menu__footer">
         <div>
