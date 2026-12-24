@@ -54,7 +54,7 @@ What is counted is real. A room is a shape in metres, and the areas, the plans, 
   <img src="docs/readme/demo.webp" alt="The sun moves round the building, floors lift off, a flat is chosen and compared" width="80%">
 </p>
 
-## Getting started
+## Getting Started
 
 Node.js 24 is used in the deployment; 22.18 is the oldest version that runs the tests.
 
@@ -116,14 +116,16 @@ There is no server and no tracker, and the content policy of the pages allows no
 
 A push to `main` runs `npm run verify` and publishes `dist/` on GitHub Pages; a pull request only runs the checks. The domain is set by `public/CNAME`.
 
-## Licence
+## Support
 
-[MIT](LICENSE). The font and the icons keep their own licences, listed in [CREDITS.md](CREDITS.md).
+If Rent App was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
+
+## License
+
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). The font and the icons keep their own licences, listed in [CREDITS.md](CREDITS.md).
 
 ## Author
 
 **Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
-
-If the project helps you: [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
