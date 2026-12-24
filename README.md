@@ -1,134 +1,129 @@
 <p align="center">
-  <a href="https://rent.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="Rent App: frontend. Filters that show their work" width="100%"></a>
+  <a href="https://rent.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="Rent App: a building with the upper floors lifted off, so that the flats of the third floor can be seen" width="100%"></a>
 </p>
 
 # Rent App
 
-> 🏢 **Filters that show their work** — a Vue 3 flat-finder where every active criterion stays visible as a removable chip
+> Choose a flat on the building itself
 
-**Rent App** is the search page of a property developer's site: a list of flats with a filter panel above it. Floor, area and price are range sliders; project, finishing standard and completion deadline are dropdowns. Whatever is active appears as a labelled chip with its own clear button, so the list never quietly hides results behind a filter you forgot you set.
+**Rent App** shows how a developer's website could let people choose a flat: click a floor and the ones above it lift off, click a flat and see its plan, price and state. The building, its address, the flats and the prices are invented. Nothing can be bought, rented or booked here, and every page says so.
 
-It is a static Vue 3 build published to GitHub Pages — no backend, the flats come from the component's own data.
+What is counted is real. A room is a shape in metres, and the areas, the plans, the drawing of the house, the hours of sun and the comparison all come from the same data. The mortgage calculator shows its formula and takes the rate from the visitor.
 
-![Vue.js](https://img.shields.io/badge/Vue.js-3-4FC08D?logo=vuedotjs&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-build-646CFF?logo=vite&logoColor=white)
-![noUiSlider](https://img.shields.io/badge/noUiSlider-15-0E9BE0)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deployed-222222?logo=githubpages&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vuedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://rent.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://rent.dawidolko.pl/)** · [Polska wersja](https://rent.dawidolko.pl/pl/) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Changelog](CHANGELOG.md)
 
----
+## Features
 
-## 🎯 Key Features
+- **The building**: 36 flats on seven floors, lit windows for the free ones. It turns round, and the light on the walls and the shadow follow the hour and the season. Everything also works from the buttons beside it, without the pointer.
+- **A page for every flat**: a plan to scale with sizes, rooms, hours of sun on its windows, costs, similar flats, and a version for the printer.
+- **Filters**: offer, price, area, rooms, floor, side of the world and outdoor space. The address keeps them, so a view can be sent.
+- **Saved flats and a comparison**: up to three plans at one scale, with the lowest price and the largest rooms marked. A comparison has an address too.
+- **Mortgage calculator**: equal or falling instalments, extra payments, a chart and a table by year, the formula with your numbers, and what happens when the rate rises. It knows no bank and no offer.
+- **Costs of buying in Poland**: tax, notary and court fees counted from the acts, checked on 24 December 2026.
+- **Four guides with sources**: reading a floor plan, sunlight by direction, costs of buying, renting.
+- **English and Polish**, a light and a dark theme, an accessibility panel, a site that can be installed and opened without a connection.
 
-- **Active filters are visible and individually clearable** — each criterion renders as a chip with its own ✕, and a counter on the mobile button says how many are on. Clearing one does not reset the rest.
-- **Three range sliders, not six number fields** — floor (1–16), area (24–160 m²) and price are `@vueform/slider` ranges, which is the control the values actually call for.
-- **A panel that expands** — the common filters are always visible; the rest sit behind an "extended" toggle, so the page does not open with a wall of controls.
-- **Flats as cards** — `FlatCard` renders one result, so the list, the comparison and any future view share the same presentation.
-- **An icon set as files, not a font** — SVGs in `src/components/icons`, imported where needed, so nothing loads a whole icon font for six glyphs.
-- **Responsive layout** — the filter panel becomes a sheet on a phone; the flat list drops from a grid to a single column.
+## Screenshots
 
----
+| The building | A chosen flat |
+| --- | --- |
+| ![The building with lit windows of free flats](docs/screenshots/home.webp) | ![The third floor open, with the plan and the price of flat 3.02](docs/screenshots/floor.webp) |
 
-## 🖼️ Screenshots
+| Dark theme | The list with filters |
+| --- | --- |
+| ![The fourth floor open in the dark theme](docs/screenshots/floor-dark.webp) | ![The list of flats with filters](docs/screenshots/flats.webp) |
+
+| One flat | Comparison |
+| --- | --- |
+| ![The plan of flat 1.03 with sizes in metres](docs/screenshots/flat.webp) | ![Three flats next to each other at one scale](docs/screenshots/compare.webp) |
+
+| Mortgage calculator | Hours of sun |
+| --- | --- |
+| ![The calculator with interest and capital in each year](docs/screenshots/mortgage.webp) | ![The guide to sunlight with hours for each side](docs/screenshots/sunlight.webp) |
+
+| Phone | Phone, a flat | Phone, dark theme |
+| --- | --- | --- |
+| ![The building on a phone, in Polish](docs/screenshots/phone-home.webp) | ![A chosen flat on a phone](docs/screenshots/phone-flat.webp) | ![The list on a phone in the dark theme](docs/screenshots/phone-dark.webp) |
 
 <p align="center">
-  <img src="docs/readme/desktop.webp" alt="Rent App on a desktop screen" width="74%">
-  <img src="docs/readme/mobile.webp" alt="Rent App on a phone" width="22%">
+  <img src="docs/readme/demo.webp" alt="The sun moves round the building, floors lift off, a flat is chosen and compared" width="80%">
 </p>
 
----
+## Getting started
 
-## 🎬 Demo
-
-<p align="center">
-  <img src="docs/readme/demo.webp" alt="Rent App: a short scroll through the live site" width="80%">
-</p>
-
----
-
-## 🛠️ Technology Stack
-
-| Technology          | Version | Role                                                     |
-| ------------------- | ------- | -------------------------------------------------------- |
-| **Vue.js**          | 3.2     | Options API single-file components.                      |
-| **Vite**            | —       | Dev server and build.                                    |
-| **@vueform/slider** | 2.1     | The floor, area and price ranges.                        |
-| **noUiSlider**      | 15.6    | Range slider engine behind the controls.                 |
-| **vue-select**      | 4 beta  | The dropdown criteria.                                   |
-| **gh-pages**        | —       | Publishing `dist/` to GitHub Pages.                      |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18 or newer
-- npm
-
-### 1. Clone the repository
+Node.js 24 is used in the deployment; 22.18 is the oldest version that runs the tests.
 
 ```bash
 git clone https://github.com/dawidolko/Rent-App-Vue.git
 cd Rent-App-Vue
-```
-
-### 2. Install dependencies
-
-```bash
 npm install
+npm run dev
 ```
 
-### 3. Run
+The site opens at [http://localhost:5173](http://localhost:5173).
 
-```bash
-npm run dev       # development server
-npm run build     # production build into dist/
-npm run preview   # serve the build on :4173
-npm run lint      # ESLint over .vue and .js
-npm run deploy    # build and publish to GitHub Pages
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server; pages are rendered on every request |
+| `npm run build` | Writes the finished site to `dist/` |
+| `npm run preview` | Serves `dist/` on port 4173 |
+| `npm run typecheck`, `npm run lint`, `npm test` | Types, lint rules, unit tests |
+| `npm run test:export` | Reads the built pages: titles, links, languages, structured data, sitemap |
+| `npm run verify` | All of the above in one go, as in the workflow |
+| `npm run test:browser` | Clicks through the built site and runs axe; needs a local Chrome |
+| `npm run images` | Draws the share pictures, icons and screenshots again |
+
+`test:browser` and `images` take their tools from the environment, because the site itself does not need them: `PLAYWRIGHT` (path to `playwright-core/index.mjs`), `CHROME` (path to a browser), `AXE` (path to `axe.min.js`) and `PYTHON` (with Pillow).
+
+## Changing the building
+
+Everything is in `src/lib/building.ts`: the four types of flats as rooms, doors, windows and furniture in metres, their places on a floor, and one letter for the offer and the state of each flat. Plans, areas, prices, the drawing and the list follow. `npm test` fails when rooms leave a hole, overlap or stand outside the walls.
+
+Rates of taxes and fees are in `src/lib/loan.ts`. Change them together with the guide about costs in both languages.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[src/lib/building: rooms in metres] --> B[src/lib/view: the house as SVG paths]
+  A --> C[Plans, areas, prices, list]
+  B --> D[src/components and src/pages]
+  C --> D
+  E[src/content: texts and guides, EN and PL] --> D
+  D --> F[src/server and scripts/prerender: HTML, sitemap]
+  F --> G[dist/]
+  D --> H[client script of one page and one language] --> G
 ```
 
----
+| Folder | What is in it |
+| --- | --- |
+| `src/lib` | Logic without a page: the building, its projection, the sun, the loan, filters, addresses |
+| `src/content` | Texts in both languages and the guides in Markdown |
+| `src/components`, `src/pages` | Vue components; the controls are in `src/components/ui` |
+| `src/server` | Code used only during the build: list of pages, titles, structured data |
+| `src/styles` | Plain CSS with variables for both themes |
+| `scripts` | Prerender, checks, pictures, the font subset |
+| `tests` | Unit tests |
 
-## ♿ Accessibility
+There is no server and no tracker, and the content policy of the pages allows no request to another address. Saved flats stay in the browser. The search plan is in [docs/seo.md](docs/seo.md).
 
-An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
+## Deployment
 
----
+A push to `main` runs `npm run verify` and publishes `dist/` on GitHub Pages; a pull request only runs the checks. The domain is set by `public/CNAME`.
 
-## 📁 Project Structure
+## Licence
 
-```
-Rent-App-Vue/
-├── public/                      # static files and CNAME
-└── src/
-    ├── App.vue                  # page composition
-    ├── main.js                  # app bootstrap
-    ├── components/
-    │   ├── Header.vue           # navigation
-    │   ├── Main.vue             # opening section
-    │   ├── Filter.vue           # sliders, dropdowns, active-filter chips
-    │   ├── Projects.vue         # project listing
-    │   ├── Slider.vue           # gallery
-    │   ├── About.vue
-    │   ├── subforms/FlatCard.vue # one result
-    │   └── icons/               # SVG icon set
-    └── assets/
-```
+[MIT](LICENSE). The font and the icons keep their own licences, listed in [CREDITS.md](CREDITS.md).
 
----
+## Author
 
-## 📄 License
-
-MIT © [Dawid Olko](https://dawidolko.pl) Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
-
----
-
-## 👨‍💻 Author
-
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
 [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+
+If the project helps you: [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
