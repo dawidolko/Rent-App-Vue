@@ -1,0 +1,102 @@
+/* The frame of the page: header, menu, note about the demonstration, breadcrumbs, footer. */
+.head { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color 0.16s; }
+.head.edge { border-color: var(--line); }
+.headrow { display: flex; align-items: center; gap: 40px; height: 72px; }
+.logo { display: inline-flex; align-items: flex-start; gap: 5px; font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.logo svg { margin-top: -2px; color: var(--red); }
+.headnav { display: flex; align-items: center; gap: 4px; }
+.headnav > * { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius); background: none; font-weight: 500; text-decoration: none; white-space: nowrap; position: relative; }
+.headnav > *:hover, .headnav [aria-expanded='true'] { background: var(--tint); }
+.headnav [aria-current]::after, .headnav .here::after { content: ''; position: absolute; right: 12px; bottom: 2px; left: 12px; height: 3px; background: var(--red); }
+.headnav button .icon { transition: rotate 0.14s; }
+.headnav [aria-expanded='true'] .icon { rotate: 180deg; }
+.headend { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.langlink { padding: 0 12px; font-weight: 500; }
+.headmain { margin-left: 8px; }
+.phoneonly { display: none; }
+
+.mega { position: absolute; inset: 100% 0 auto; background: var(--raise); border-block: 1px solid var(--line); box-shadow: var(--shadow); max-height: calc(100dvh - 72px); overflow-y: auto; }
+.megagrid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px 48px; padding-block: 28px 20px; }
+.megatools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.megatools a, .megaguides a { text-decoration: none; border-radius: var(--radius); }
+.megatools a { display: grid; gap: 2px; padding: 8px; }
+.megatools .toolpicture { margin-bottom: 8px; aspect-ratio: 16 / 9.6; }
+.mega a > span:not(.toolpicture), .megaguides span span { color: var(--soft); font-size: 1rem; line-height: 1.35; }
+.mega strong { display: block; font-size: 1.0625rem; }
+.megaguides { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; align-content: start; }
+.megaguides a { display: flex; align-items: center; gap: 16px; padding: 8px; }
+.megaguides .toolpicture { flex: none; width: 104px; height: 72px; }
+@media (max-width: 1199px) {
+  .megagrid { column-gap: 24px; }
+  .megaguides a { align-items: flex-start; gap: 12px; }
+  .megaguides .toolpicture { width: 72px; height: 56px; margin-top: 4px; }
+}
+.megatools a:hover, .megaguides a:hover, .mega [aria-current] { background: var(--tint); }
+.megaend { grid-column: 1 / -1; display: flex; gap: 32px; padding-top: 12px; border-top: 1px solid var(--line); }
+.megaend a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 500; }
+
+/* Pictures in the menu and on the guide cards: the tools themselves, small. */
+.toolpicture { display: grid; place-items: center; overflow: hidden; padding: 8px; background: var(--sky); border-radius: var(--radius); }
+.toolpicture .plan { width: 100%; height: 100%; min-height: 0; }
+.toolpicture.compare { grid-template-columns: 1fr 1fr; gap: 4px; }
+.toolpicture.renting { padding: 0; }
+.toolpicture.renting .building { width: 130%; }
+.toolpicture.sun { padding: 12px 14px; }
+.megaguides .toolpicture { padding: 8px; }
+.megaguides .toolpicture.renting { padding: 0; }
+.megaguides .suntable.bare .sunrow { margin-block: 2px; }
+.megaguides .suntable.bare .sunday { height: 5px; }
+.toolpicture .suntable, .toolpicture .loanchart { width: 100%; height: 100%; }
+.costbars { display: grid; gap: 8%; width: 100%; height: 100%; padding: 4%; }
+.costbars i { background: var(--brand); }
+
+.demo { background: var(--wash); font-size: 1rem; }
+.demo .wrap { display: block; padding-block: 8px; }
+.demo b { margin-right: 6px; }
+
+.sheethead { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 8px 0 20px; background: var(--raise); border-bottom: 1px solid var(--line); }
+.sheethead h2 { font-size: 1.375rem; }
+.sheetnav { display: grid; gap: 2px; padding: 16px 8px 40px; }
+.sheetnav > .btn { margin: 0 12px 8px; }
+.sheetnav h2 { margin: 20px 12px 4px; font-size: 1.125rem; }
+.sheetnav > a:not(.btn), .sheetnav > button { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 0 12px; border: 0; border-radius: var(--radius); background: none; font-weight: 500; text-align: left; text-decoration: none; }
+.sheetnav > a:not(.btn) .icon, .sheetnav > button .icon { color: var(--soft); }
+.sheetnav > a:not(.btn):hover, .sheetnav > button:hover, .sheetnav [aria-current] { background: var(--tint); }
+.sheetnav .count { margin-left: auto; }
+
+.crumbs { margin-bottom: 20px; font-size: 1rem; }
+.crumbs ol, .crumbs li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.crumbs a { padding: 4px 0; color: var(--soft); text-decoration: none; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; }
+
+.foot { background: var(--wash); border-top: 1px solid var(--line); }
+.footgrid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-block: 56px 40px; }
+.footlead p { max-width: 21rem; margin-top: 16px; color: var(--soft); }
+.foot h2 { margin-bottom: 8px; font-size: 1.125rem; }
+.foot li a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--soft); text-decoration: none; }
+.foot li a:hover { color: var(--ink); text-decoration: underline; }
+.footend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px 28px; color: var(--soft); }
+/* The install button appears only where the browser can install the site. */
+.install { display: none; }
+[data-pwa='prompt'] .install, [data-pwa='ios'] .install { display: block; }
+
+/* The round buttons of the shared widgets float only where they cannot cover the text. Elsewhere the header and the footer lead to the same things. */
+.a11yp__toggle, .supb { display: none !important; }
+.a11yp .a11yp__panel { bottom: 0; max-height: calc(100dvh - 32px); }
+@media (min-width: 1560px) {
+  .a11yp__toggle { display: grid !important; }
+  .supb { display: block !important; }
+  .a11yp .a11yp__panel { bottom: 60px; max-height: calc(100vh - 92px); }
+}
+
+@media (max-width: 1199px) { .headrow { gap: 20px; } .headmain { display: none; } }
+@media (max-width: 959px) {
+  .headrow { height: 64px; }
+  .headnav, .wideonly, .mega { display: none !important; }
+  .headend { gap: 0; margin-right: -12px; }
+  .phoneonly { display: inline-flex; }
+  .footgrid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footlead { grid-column: 1 / -1; }
+  .foot li a { min-height: 44px; }
+}
+@media (max-width: 420px) { .footgrid { padding-block: 40px 24px; } }

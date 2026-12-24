@@ -1,0 +1,171 @@
+/* The building and everything around it: the lift, the light, the panel, the plan of a flat. */
+.building { width: 100%; height: auto; touch-action: manipulation; }
+.plot { fill: var(--plot); }
+.walk { fill: var(--walk); }
+.lawn { fill: var(--lawn); }
+.building .shadow { fill: var(--drop); box-shadow: none; transition: d 0.2s; }
+.wall { fill: color-mix(in oklab, var(--wall-lit) var(--light, 60%), var(--wall-dim)); }
+.building .band { fill: var(--band); }
+.glass { fill: var(--glass-off); }
+.glass.sale { fill: var(--sale); }
+.glass.rent { fill: var(--rent); }
+.building .slab { fill: color-mix(in oklab, var(--wall-lit) 70%, var(--wall-dim)); }
+.rail { fill: rgb(255 255 255 / 34%); stroke: var(--wall-dim); stroke-width: 1; }
+:root[data-theme='dark'] .rail { fill: rgb(160 200 215 / 14%); stroke: #7d99a4; }
+.roof { fill: var(--roof); }
+.roofedge { fill: none; stroke: var(--wall-dim); stroke-width: 3; }
+.floor { cursor: pointer; transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.3s; }
+.floor.lifted { transform: translateY(-140px); opacity: 0; pointer-events: none; }
+.building:not(.still) .floor.over .wall { fill: color-mix(in oklab, var(--wall-lit) var(--light, 60%), var(--wall-dim)); filter: brightness(1.04); }
+.building:not(.still) .floor.over .band { fill: var(--red); }
+.glass.over, .glass.chosen { stroke: var(--red); stroke-width: 4; }
+.still { pointer-events: none; }
+.still .floor { transition: none; }
+.tree { fill: var(--leaf); pointer-events: none; }
+.tree .sunny { fill: var(--leaf-lit); }
+.trunk { fill: var(--trunk); }
+
+.slabtop { fill: var(--roof); }
+.common { fill: color-mix(in oklab, var(--wall-dim) 55%, var(--wall-lit)); pointer-events: none; }
+.tile { cursor: pointer; transition: fill 0.14s; }
+.tile.sale { fill: color-mix(in oklab, var(--sale) 42%, var(--paper)); }
+.tile.rent { fill: color-mix(in oklab, var(--rent) 42%, var(--paper)); }
+.tile.other { fill: url('#taken'); }
+.hatchback { fill: var(--gone-tint); }
+.hatchline { fill: color-mix(in oklab, var(--gone) 45%, var(--gone-tint)); }
+.tile.sale:is(.over, .chosen) { fill: var(--sale); }
+.tile.rent:is(.over, .chosen) { fill: var(--rent); }
+.outdoor { fill: color-mix(in oklab, var(--walk) 80%, var(--wall-dim)); }
+.outdoor.garden { fill: var(--lawn); }
+.inside { pointer-events: none; }
+.cutwall { fill: color-mix(in oklab, var(--wall-lit) 78%, var(--wall-dim)); stroke: var(--wall-dim); stroke-width: 0.6; }
+.cuttop { fill: var(--ink); }
+.cutwall.low { fill: color-mix(in oklab, var(--rent) 18%, var(--wall-lit)); }
+:root[data-theme='dark'] .cuttop { fill: #dbe7e6; }
+.doorplate { pointer-events: none; }
+.doorplate rect { fill: var(--paper); stroke: var(--gone); stroke-width: 1.5; }
+.doorplate.sale rect { stroke: var(--sale); }
+.doorplate.rent rect { stroke: var(--rent); }
+.doorplate.chosen rect { fill: var(--red); stroke: var(--red); }
+.doorplate text { fill: var(--ink); font: 700 26px var(--sans); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.doorplate.other text { fill: var(--soft); }
+.doorplate.chosen text { fill: var(--paper); }
+
+/* The mark of a lit window beside words. */
+i.pane, .state .pane { display: inline-block; flex: none; width: 12px; height: 14px; border: 1.5px solid currentcolor; background: linear-gradient(var(--paper), var(--paper)) center / 1.5px 100% no-repeat; }
+.sale > .pane { color: var(--sale); background-color: currentcolor; }
+.rent > .pane { color: var(--rent); background-color: currentcolor; }
+.other > .pane { color: var(--gone); background-image: linear-gradient(currentcolor, currentcolor); background-color: var(--gone-tint); }
+
+.stage { padding-block: 32px 40px; background: var(--sky); }
+.explorer { display: grid; grid-template: 'title title panel' auto 'lift scene panel' 1fr / 92px minmax(0, 1fr) 380px; gap: 8px 24px; align-items: start; }
+.homehead { grid-area: title; padding-top: 8px; }
+.homehead h1 { max-width: 24ch; }
+.homehead .lead { margin-top: 12px; color: var(--ink); }
+.lift { grid-area: lift; }
+.scene { grid-area: scene; }
+.panel { grid-area: panel; }
+.lift { display: grid; gap: 4px; margin-top: 16px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raise); }
+.stop { display: grid; justify-items: center; gap: 4px; min-height: 48px; align-content: center; padding: 0 4px; border: 1px solid transparent; border-radius: var(--radius); background: none; }
+.stop b { font-size: 1.1875rem; line-height: 1; }
+.stop.whole { min-height: 40px; font-weight: 600; font-size: 1rem; }
+.stop:hover { background: var(--tint); }
+.stop[aria-pressed='true'] { background: var(--brand); color: var(--on-brand); }
+.lamps { display: flex; gap: 3px; }
+.lamps i { width: 6px; height: 7px; background: var(--gone-tint); box-shadow: inset 0 0 0 1px var(--gone); }
+.lamps .sale { background: var(--sale); box-shadow: none; }
+.lamps .rent { background: var(--rent); box-shadow: none; }
+.stop[aria-pressed='true'] .lamps i { box-shadow: 0 0 0 1px var(--on-brand); }
+.scene { min-width: 0; margin-top: -24px; }
+.scene .building { margin-bottom: 8px; }
+.sceneend { display: grid; gap: 12px; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; font-size: 1rem; }
+.legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.sunbar { display: flex; align-items: center; gap: 12px; max-width: 640px; width: 100%; margin-inline: auto; }
+.sunbar .icon:first-child { color: var(--soft); }
+.sunbar .slider { flex: 1; min-width: 80px; }
+.sunbar output { min-width: 3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.panel { display: grid; gap: 12px; align-content: start; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raise); box-shadow: 0 1px 2px rgb(20 35 28 / 6%); }
+.panel h2 { font-size: 1.5rem; }
+:is(.panel, .filterform) .bar { display: grid; grid-template-columns: repeat(3, auto); }
+:is(.panel, .filterform) .bar span { padding: 0 5px; font-size: 0.9375rem; }
+.panelnote { margin-top: -8px; color: var(--soft); }
+.floorlist li, .flatlist li { border-top: 1px solid var(--line); }
+.floorlist button, .flatlist button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 4px; border: 0; background: none; text-align: left; font-weight: 500; }
+.floorlist .amount { margin-left: auto; color: var(--soft); font-weight: 400; }
+.floorlist .icon { color: var(--soft); }
+.floorlist button:hover, .flatlist button:hover { background: var(--tint); }
+.flatlist button { min-height: 62px; }
+.flatlist b { min-width: 44px; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.flatlist button > span { display: grid; line-height: 1.3; }
+.flatlist strong { margin-left: auto; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.flatlist strong small { display: block; color: var(--soft); font-weight: 400; }
+.flatlist .dim { color: var(--soft); }
+.flatlist .dim strong { font-weight: 400; }
+.panelback { justify-self: start; margin-left: -8px; }
+.alllink { padding-top: 12px; border-top: 1px solid var(--line); font-weight: 600; }
+.state { display: inline-flex; align-items: center; gap: 8px; color: var(--soft); font-size: 1rem; }
+.price { font-size: 1.0625rem; }
+.price strong { font-size: 1.5rem; letter-spacing: -0.012em; font-variant-numeric: tabular-nums; }
+.price small { display: block; color: var(--soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.summary { display: grid; gap: 8px; }
+.summary > .btn { margin-top: 8px; }
+.summary .actions .btn { flex: 1; }
+.summaryplan { margin-bottom: 4px; padding: 12px; background: var(--wash); }
+.summaryplan .plan { width: 100%; max-height: 240px; }
+.pairs > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.pairs dt { color: var(--soft); }
+.pairs dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* The plan of a flat. Sizes inside the drawing are metres. */
+.plan { width: 100%; height: auto; }
+.room { fill: var(--paper); }
+.room:is(.bath, .wc) { fill: color-mix(in oklab, var(--rent) 12%, var(--paper)); }
+.room:is(.hall, .storage) { fill: color-mix(in oklab, var(--ink) 5%, var(--paper)); }
+.outdoorplan { fill: color-mix(in oklab, var(--walk) 60%, var(--paper)); stroke: var(--edge); stroke-width: 0.04; }
+.outdoorplan.garden { fill: color-mix(in oklab, var(--lawn) 55%, var(--paper)); stroke-dasharray: 0.2 0.14; }
+.partition { fill: none; stroke: var(--ink); stroke-width: 0.12; }
+.outerwall { fill: none; stroke: var(--ink); stroke-width: 0.3; stroke-linejoin: miter; }
+.gap { stroke: var(--paper); }
+.gap.window { stroke-width: 0.32; }
+.gap.inner { stroke-width: 0.16; }
+.plan .pane { stroke: var(--rent); stroke-width: 0.1; }
+.leaf { fill: none; stroke: var(--soft); stroke-width: 0.035; }
+.leaf.entry { stroke: var(--red); stroke-width: 0.06; }
+.thing { fill: none; stroke: color-mix(in oklab, var(--soft) 62%, var(--paper)); stroke-width: 0.035; }
+.roomname { fill: var(--ink); font: 600 0.36px var(--sans); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 0.12; stroke-linejoin: round; }
+.roomname.tiny { font-size: 0.27px; }
+.roomarea { font-weight: 400; fill: var(--soft); font-size: 0.32px; }
+.tiny .roomarea { font-size: 0.26px; }
+.outdoorname { font-size: 0.32px; font-weight: 500; stroke: none; }
+.dims path { fill: none; stroke: var(--soft); stroke-width: 0.025; }
+.dims text { fill: var(--soft); font: 500 0.3px var(--sans); text-anchor: middle; }
+
+@media (max-width: 1199px) { .explorer { grid-template-columns: 84px minmax(0, 1fr) 320px; column-gap: 16px; } }
+@media (max-width: 899px) {
+  .stage { padding-block: 16px 32px; }
+  .explorer { grid-template: 'title' 'lift' 'scene' 'panel' / minmax(0, 1fr); gap: 16px; }
+  .lift { grid-auto-flow: column; grid-template-columns: auto; justify-content: space-between; gap: 2px; margin-top: 16px; padding: 4px; }
+  .stop { min-width: 38px; min-height: 48px; padding: 0 2px; }
+  .stop.whole { min-height: 48px; padding: 0 5px; }
+  .lamps { flex-wrap: wrap; justify-content: center; width: 24px; gap: 2px; }
+  .lamps i { width: 6px; height: 5px; }
+  .scene { margin-top: -8px; }
+  .scene .building { width: calc(100% + 40px); margin-inline: -20px; }
+  .doorplate { scale: 1; }
+  .doorplate text { font-size: 32px; }
+  .sunbar { flex-wrap: wrap; justify-content: space-between; max-width: none; }
+  .sunbar .slider { flex: 1 1 55%; }
+  .legend { justify-content: flex-start; }
+  .summary { padding: 0 20px 28px; }
+  .sheetclose { position: sticky; top: 4px; z-index: 2; float: right; margin: 4px 4px -48px; background: var(--raise); }
+  .summaryplan { margin-inline: -20px; padding: 16px 56px; }
+}
+@media (max-width: 359px) {
+  .stop { min-width: 30px; }
+  .stop.whole { padding: 0 4px; }
+  .panel { padding: 16px 12px; }
+  .panel .bar span { padding: 0 2px; }
+}
