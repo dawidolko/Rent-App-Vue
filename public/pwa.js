@@ -64,6 +64,16 @@
     }
   });
 
+  /*
+   * When a new worker takes over a page that already had one, the page tells
+   * the visitor and offers a reload instead of reloading by itself.
+   */
+  if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      window.dispatchEvent(new Event('rentapp:update'));
+    });
+  }
+
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register(swUrl).then(function (registration) {

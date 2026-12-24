@@ -1,0 +1,8 @@
+/* Paper: the plan and the numbers, without the parts that only work on a screen. */
+@media print {
+  .head, .foot, .demo a, .crumbs, .actions, .btn, .nextprev, .notices, .a11yp, .supb, .wherelink, .loanform, .contents { display: none !important; }
+  .planbox, .demo { padding: 0; background: none; }
+  .flatgrid { grid-template-columns: 1.4fr 1fr; gap: 24px; }
+  .flatpair { grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  body { font-size: 10.5pt; }
+}

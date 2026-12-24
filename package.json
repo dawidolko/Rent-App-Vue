@@ -1,29 +1,41 @@
 {
   "name": "rent-app-vue",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A demonstration of flats for sale and to rent, chosen on an interactive building drawn from data.",
+  "homepage": "https://rent.dawidolko.pl/",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
-    "preview": "vite preview --port 4173",
-    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore",
-    "deploy": "npm run build && gh-pages -d dist"
+    "build": "vite build && vite build --ssr src/server/index.ts --outDir .ssr && node scripts/prerender.mjs",
+    "preview": "node scripts/serve.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint src scripts tests",
+    "test": "node --test \"tests/*.test.ts\"",
+    "test:export": "node scripts/check-export.mjs",
+    "test:browser": "node scripts/check-browser.mjs",
+    "images": "node scripts/render-images.mjs",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:export"
   },
   "dependencies": {
-    "@vueform/slider": "^2.1.5",
-    "nouislider": "^15.6.1",
-    "vue": "^3.2.38",
-    "vue-select": "^4.0.0-beta.5"
+    "@vue/server-renderer": "^3.5.48",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@rushstack/eslint-patch": "^1.1.4",
-    "@vitejs/plugin-vue": "^3.0.3",
-    "@vue/eslint-config-prettier": "^7.0.0",
-    "eslint": "^8.22.0",
-    "eslint-plugin-vue": "^9.3.0",
-    "gh-pages": "^6.3.0",
-    "playwright-core": "^1.56.1",
-    "prettier": "^2.7.1",
-    "sass": "^1.55.0",
-    "vite": "^3.0.9"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "marked": "^18.4.4",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vue-eslint-parser": "^10.5.1",
+    "vue-tsc": "^3.4.4"
   }
 }

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://rent.dawidolko.pl/sitemap.xml

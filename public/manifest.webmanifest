@@ -2,13 +2,13 @@
   "id": "/",
   "name": "Rent App",
   "short_name": "Rent App",
-  "description": "Demo rental website: browse apartment and flat listings, filter by price and area, and compare projects.",
+  "description": "A demonstration of choosing a flat on an interactive building: plans, prices, filters, comparison and a mortgage calculator.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f8f7",
-  "theme_color": "#f7f8f7",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/icon-192.png",
