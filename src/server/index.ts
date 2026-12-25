@@ -23,7 +23,7 @@ import MissingPage from '../pages/MissingPage.vue';
 import SavedPage from '../pages/SavedPage.vue';
 
 export { THEME_SCRIPT } from './theme.ts';
-export { flats, guideTitles, pathOf, SITE };
+export { flats, pathOf, SITE };
 
 const PAGES: Record<View['page'], Component> = { home: HomePage, flats: FlatsPage, flat: FlatPage, compare: ComparePage, saved: SavedPage, loan: LoanPage, guides: GuidesPage, guide: GuidePage, about: AboutPage, missing: MissingPage };
 const TEXT = { en, pl };
@@ -96,7 +96,7 @@ function pagesOf(locale: Locale): PageDef[] {
     page('about', { jsonLd: [{ '@type': 'AboutPage', name: t.about.title, url: url(pathOf(locale, { page: 'about' })), inLanguage: locale, author: maker }, crumbs(locale, [t.nav.about, { page: 'about' }])] }),
     // The invented flats can be opened and shared, but they are not offers, so search engines are asked to leave them out.
     ...flats.map((flat): PageDef => ({
-      locale, view: { page: 'flat', id: flat.id }, path: pathOf(locale, { page: 'flat', id: flat.id }), noindex: true, picture: `${locale}-flats`, pictureAlt: t.card.plan(flat.number), lastmod: LAST, jsonLd: [],
+      locale, view: { page: 'flat', id: flat.id }, path: pathOf(locale, { page: 'flat', id: flat.id }), noindex: true, picture: `${locale}-flats`, pictureAlt: META[locale].flats.title.replace(/ \| Rent App$/, ''), lastmod: LAST, jsonLd: [],
       title: `${t.flat} ${flat.number}, ${t.type[flat.type].toLowerCase()} | Rent App`,
       description: `${t.demo.short}. ${t.flat} ${flat.number}: ${t.type[flat.type].toLowerCase()}, ${area(locale, flat.area)}, ${t.floorLow(flat.floor)}, ${money(locale, flat.price)}${flat.offer === 'rent' ? ` ${t.month}` : ''}.`,
     })),

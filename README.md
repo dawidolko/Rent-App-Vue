@@ -76,7 +76,7 @@ The site opens at [http://localhost:5173](http://localhost:5173).
 | `npm run test:export` | Reads the built pages: titles, links, languages, structured data, sitemap |
 | `npm run verify` | All of the above in one go, as in the workflow |
 | `npm run test:browser` | Clicks through the built site and runs axe; needs a local Chrome |
-| `npm run images` | Draws the share pictures, icons and screenshots again |
+| `npm run images` | Draws the icons and screenshots again |
 
 `test:browser` and `images` take their tools from the environment, because the site itself does not need them: `PLAYWRIGHT` (path to `playwright-core/index.mjs`), `CHROME` (path to a browser), `AXE` (path to `axe.min.js`) and `PYTHON` (with Pillow).
 

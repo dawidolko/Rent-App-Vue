@@ -11,7 +11,7 @@ The phrases were chosen by reading what people type for these subjects, not from
 - The phrase comes first in the title and stands in the single `h1`.
 - Every page is a finished HTML file: text, links and structured data are there without scripts.
 - Structured data says only what a visitor can see: `WebSite` and `WebApplication` on the home page, `WebApplication` on the tools, `FAQPage` on the calculator, whose questions are on the page, `Article` with sources on the guides, `BreadcrumbList` below the home page.
-- Every indexed page has a canonical address, `hreflang` for `en`, `pl` and `x-default`, and its own 1200 x 630 picture made from a part of the page (`npm run images og`).
+- Every indexed page has a canonical address, `hreflang` for `en`, `pl` and `x-default`, and its own 1200 x 630 picture: the page itself above the band of all dawidolko.pl projects, drawn by [standard/share](https://github.com/dawidolko/dawidolko/tree/main/standard/share).
 - `sitemap.xml`, `robots.txt` and `llms.txt` are written during the build from the same list of pages.
 - The first version had one address, `/`, which did not change, so there is nothing to redirect. A page that moves needs a redirect page.
 - The guide about costs carries the date it was checked. When a rate changes, change `src/lib/loan.ts`, both language files of the guide and that date together.

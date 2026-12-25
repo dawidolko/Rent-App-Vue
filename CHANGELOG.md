@@ -2,6 +2,10 @@
 
 The versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Every shared page has a new picture: the page itself above a band with the logo, the name and the address.
+
 ## [2.0.0] - 2026-12-24
 
 The site was written again. Version 1 was one page with a hero picture, a slider and a list of sample flats.

@@ -1,7 +1,8 @@
 /*
- * Draws the pictures that are kept in the repository from the finished site: a share picture for every page (public/og),
- * the icons, and the screenshots of the README (docs). Run it after `npm run build` when a title or the look changed.
- * Usage: PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROME=/path/to/chrome PYTHON=python3 npm run images [og|icons|docs]
+ * Draws the pictures that are kept in the repository from the finished site: the icons and the screenshots of the README (docs). Run it after `npm run build` when a title or the look changed.
+ * Usage: PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROME=/path/to/chrome PYTHON=python3 npm run images [icons|docs]
+ * The pictures of shared links (public/og) are not drawn here:
+ * standard/share in github.com/dawidolko/dawidolko photographs the pages and adds the band.
  * The browser and Pillow are not dependencies of the site, so the workflow does not run this file.
  */
 import { execFileSync } from 'node:child_process';
@@ -13,7 +14,6 @@ import { serve } from './serve.mjs';
 const wanted = process.argv.slice(2);
 const wants = (part) => !wanted.length || wanted.includes(part);
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright-core');
-const { pages, guideTitles } = await import(new URL('../.ssr/index.js', import.meta.url));
 const base = 'http://localhost:4176';
 const server = await serve(4176);
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
@@ -29,70 +29,6 @@ if width: image = image.resize((width, round(image.height * width / image.width)
 image.save(target, quality=quality, optimize=True, **({'method': 6} if target.endswith('.webp') else {}))
 `, from, to, String(quality), String(width)]);
 const quiet = { serviceWorkers: 'block', reducedMotion: 'reduce', colorScheme: 'light' };
-
-/** What of a page goes on its share picture: always a part of the page itself, never a drawing made for the occasion. */
-const PARTS = {
-  home: { hash: '#floor-4', take: '.scene .building' },
-  flats: { take: '.cardplan .plan', count: 4 },
-  compare: { hash: '?flats=3-02.4-04', take: '.comparetable .plan', count: 2 },
-  loan: { take: '.loanchart' },
-  guides: { take: '.guiderows .toolpicture', count: 4 },
-  about: { page: 'home', take: '.scene .building' },
-  plan: { take: '.guidetool .plan' }, sun: { take: '.suntable' }, costs: { take: '.costs .sums' }, renting: { take: '.guidetool .building' },
-};
-const STYLE = `
-  html, body { width: 1200px; height: 630px; overflow: hidden; }
-  .sheet { position: relative; width: 1200px; height: 630px; background: var(--sky); }
-  .sheet .logo { position: absolute; left: 60px; top: 52px; font-size: 40px; }
-  .sheet .logo svg { width: 22px; height: 22px; }
-  .sheet h1 { position: absolute; left: 60px; top: 150px; width: 520px; font-size: 62px; line-height: 1.04; }
-  .sheet .site { position: absolute; left: 60px; bottom: 52px; font-size: 25px; font-weight: 500; }
-  .sheet .part { position: absolute; left: 610px; top: 40px; width: 550px; height: 550px; display: grid; gap: 20px; align-content: center; }
-  .sheet .part.wide { left: 520px; width: 720px; }
-  .sheet .part > * { width: 100%; }
-  .sheet .part.wide + h1 { width: 430px; }
-  .sheet .part.sun section:nth-of-type(2) { display: none; }
-  .sheet .part.four { grid-template-columns: 1fr 1fr; }
-  .sheet .part.four > .plan { height: 230px; padding: 16px; background: var(--paper); }
-  .sheet .part.four > .toolpicture { height: 200px; padding: 16px; background: var(--paper); }
-  .sheet .part.two > .plan { height: 260px; padding: 12px; background: var(--paper); }
-  .sheet .part.plan > .plan { padding: 16px; background: var(--paper); }
-  .sheet .part:is(.loan, .sun, .costs) > * { box-sizing: border-box; margin: 0; padding: 28px; background: var(--paper); font-size: 19px; }
-  .sheet .part.costs > table { border: 28px solid var(--paper); padding: 0; }`;
-
-if (wants('og')) {
-  mkdirSync('public/og', { recursive: true });
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, ...quiet });
-  for (const item of pages.filter((one) => !one.noindex)) {
-    const id = item.view.id ?? item.view.page;
-    const part = PARTS[id];
-    const from = part.page ? pages.find((one) => one.locale === item.locale && one.view.page === part.page) : item;
-    await page.goto(`${base}/robots.txt`); // The same address with another # would not load the page again.
-    await page.goto(base + from.path + (part.hash ?? ''));
-    await page.waitForTimeout(700);
-    const title = guideTitles[item.locale][id]?.title ?? item.title.replace(/( \| Rent App|: [^:]*)$/, '').replace(/ \| Rent App$/, '');
-    await page.evaluate(({ part, id, title, STYLE }) => {
-      const taken = [...document.querySelectorAll(part.take)].slice(0, part.count ?? 1);
-      const logo = document.querySelector('.head .logo');
-      const box = document.createElement('div');
-      box.className = `part ${id} ${{ 2: 'two', 4: 'four' }[part.count] ?? ''} ${taken[0].matches('.building') ? 'wide' : ''}`;
-      box.append(...taken);
-      const sheet = document.createElement('div');
-      sheet.className = 'sheet';
-      const heading = Object.assign(document.createElement('h1'), { textContent: title });
-      const site = Object.assign(document.createElement('p'), { className: 'site', textContent: 'rent.dawidolko.pl' });
-      sheet.append(logo, box, heading, site);
-      const style = Object.assign(document.createElement('style'), { textContent: STYLE });
-      document.body.replaceChildren(style, sheet);
-      if (heading.offsetHeight > 330) heading.style.fontSize = '52px';
-    }, { part, id, title, STYLE });
-    await page.waitForTimeout(80);
-    const file = join(folder, 'og.png');
-    await page.screenshot({ path: file });
-    save(file, `public/og/${item.picture}.jpg`, 84);
-  }
-  await page.close();
-}
 
 if (wants('icons')) {
   const page = await browser.newPage({ viewport: { width: 512, height: 512 } });
