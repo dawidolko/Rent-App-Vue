@@ -1,6 +1,6 @@
 {
   "name": "rent-app-vue",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "description": "A demonstration of flats for sale and to rent, chosen on an interactive building drawn from data.",
