@@ -1,4 +1,6 @@
-/* Colours of both themes, the type scale and the rules every page starts from. */
+/* Colours of both themes, the type scale and the rules every page starts from.
+   --sale: #1f8a57: The two kinds of offer. Checked for colour blindness as a pair, and never used without
+   words. */
 @font-face { font-family: 'Rent Sans'; src: url('/fonts/rent-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: 'Rent Fallback'; src: local('Arial'); size-adjust: 94%; ascent-override: 104%; descent-override: 27%; line-gap-override: 0%; }
 
@@ -8,11 +10,9 @@
   --ink: #14231c; --soft: #4b5d54; --line: #d3ddd7; --edge: #74867b;
   --brand: #17633f; --brand-over: #0f4a2e; --on-brand: #ffffff;
   --red: #c3203b;
-  /* The two kinds of offer. Checked for colour blindness as a pair, and never used without words. */
   --sale: #1f8a57; --sale-tint: #d5ecdf; --rent: #2f78c4; --rent-tint: #d9e8f7; --gone: #8c9a98; --gone-tint: #e4e9e8;
   --capital: #2f78c4; --interest: #c2405a;
   --sunny: #e7b321;
-  /* The house: a wall in full light, a wall in shadow, glass, ground. */
   --wall-lit: #fffefb; --wall-dim: #b4c3ca; --band: rgb(70 92 102 / 18%); --glass-off: #93a7ae; --roof: #dfe6e6; --plot: #cbdccb; --lawn: #b5d0b2; --walk: #e4e6df; --drop: rgb(38 66 60 / 17%); --leaf: #7fae87; --leaf-lit: #98c19c; --trunk: #7d8a78;
   --shadow: 0 12px 32px rgb(20 35 28 / 16%), 0 2px 6px rgb(20 35 28 / 8%);
   --sans: 'Rent Sans', 'Rent Fallback', system-ui, sans-serif;

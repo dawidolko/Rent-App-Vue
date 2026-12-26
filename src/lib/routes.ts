@@ -1,4 +1,5 @@
-/* Every address of the site, in both languages. Pages, menus, the sitemap and the language switch take them from here. */
+/* Every address of the site, in both languages. Pages, menus, the sitemap and the language switch take them from here.
+   sameView: The same view, with what a link needs. */
 export type Locale = 'en' | 'pl';
 export const LOCALES: Locale[] = ['en', 'pl'];
 export const GUIDES = ['plan', 'sun', 'costs', 'renting'] as const;
@@ -24,7 +25,6 @@ export function pathOf(locale: Locale, view: View): string {
   if (view.page === 'guide') return `${root}${PARTS[locale].guides}${GUIDE_PARTS[locale][view.id]}/`;
   return root + PARTS[locale][view.page];
 }
-/** The same view, with what a link needs. */
 export const sameView = (one: View, two: View) => one.page === two.page && ('id' in one ? one.id : '') === ('id' in two ? two.id : '');
 
 export const SITE = {

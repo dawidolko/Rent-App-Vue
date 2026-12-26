@@ -1,4 +1,8 @@
-/* Takes over the page drawn during the build. Only the code of this page and the texts of its language are loaded. */
+/* Takes over the page drawn during the build. Only the code of this page and the texts of its language are loaded.
+   redraw: The host has one 404 page for the whole site and it is in English. Under /pl/ it is drawn again in
+   Polish.
+   body: The text of a guide is long and does not change, so it is read from the page instead of being sent a
+   second time. */
 import { createApp, createSSRApp, type Component } from 'vue';
 import App from './App.vue';
 import { addWidgets, returnFocus } from './components/widgets.ts';
@@ -20,11 +24,9 @@ const PAGES: Record<View['page'], () => Promise<{ default: Component }>> = {
 };
 const page = JSON.parse(document.getElementById('page-data')!.textContent!) as { locale: Locale; view: View };
 const { view } = page;
-/* The host has one 404 page for the whole site and it is in English. Under /pl/ it is drawn again in Polish. */
 const redraw = view.page === 'missing' && location.pathname.startsWith('/pl/');
 const locale: Locale = redraw ? 'pl' : page.locale;
 const [{ default: content }, text] = await Promise.all([PAGES[view.page](), locale === 'pl' ? import('./content/pl.ts').then((file) => file.pl) : import('./content/en.ts').then((file) => file.en)]);
-/* The text of a guide is long and does not change, so it is read from the page instead of being sent a second time. */
 const body = document.getElementById('guide-body')?.innerHTML ?? '';
 
 if (redraw) {

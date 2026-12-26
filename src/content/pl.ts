@@ -1,7 +1,6 @@
 /* All texts of the interface in Polish. */
 import type { Text } from './en.ts';
 
-/** Polish has three forms: 1 mieszkanie, 2 mieszkania, 5 mieszkań. */
 export function form(count: number, one: string, few: string, many: string): string {
   if (count === 1) return one;
   const last = count % 10;

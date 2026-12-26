@@ -18,5 +18,4 @@ export function usePage() {
     number: (value: number, digits = 0) => number(page.locale, value, digits),
   };
 }
-/** A short message at the bottom of the screen; `href` adds a link to it. */
 export const notify = (text: string, link?: { text: string; href: string }) => dispatchEvent(new CustomEvent('rentapp:notice', { detail: { text, link } }));

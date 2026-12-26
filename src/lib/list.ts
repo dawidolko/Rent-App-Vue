@@ -1,24 +1,24 @@
-/* The list of flats: filters, order and the way they are kept in the address, so that a view can be sent to somebody. */
+/* The list of flats: filters, order and the way they are kept in the address, so that a view can be sent to somebody.
+   price: Only with one kind of offer: a monthly rent and a whole price have no common scale.
+   OFFER_ORDER: A monthly rent and a whole price have no common scale, so an order by price keeps the two
+   kinds apart. */
 import { TOP, type Flat, type Offer, type Side } from './building.ts';
 
 export type Order = 'cheap' | 'dear' | 'large' | 'small' | 'high';
 export const ORDERS: Order[] = ['cheap', 'dear', 'large', 'small', 'high'];
 export const OUTDOORS = ['balcony', 'garden', 'terrace'] as const;
 export const AREA: [number, number] = [30, 70];
-/** Bounds of the price slider and its step, separately for buying and renting. */
 export const PRICE: Record<Offer, { bounds: [number, number]; step: number }> = { sale: { bounds: [400_000, 1_000_000], step: 10_000 }, rent: { bounds: [2000, 4000], step: 50 } };
 
 export interface Filters {
   offer: Offer | 'all';
   rooms: number[];
   area: [number, number];
-  /** Only with one kind of offer: a monthly rent and a whole price have no common scale. */
   price: [number, number] | null;
   floors: [number, number];
   side: Side | '';
   outdoor: string[];
   finished: boolean;
-  /** Reserved and sold flats as well. */
   all: boolean;
   order: Order;
 }
@@ -39,12 +39,10 @@ export function matches(flat: Flat, filters: Filters): boolean {
 const SORT: Record<Order, (a: Flat, b: Flat) => number> = {
   cheap: (a, b) => a.price - b.price, dear: (a, b) => b.price - a.price, large: (a, b) => b.area - a.area, small: (a, b) => a.area - b.area, high: (a, b) => b.floor - a.floor,
 };
-/** A monthly rent and a whole price have no common scale, so an order by price keeps the two kinds apart. */
 const OFFER_ORDER = { sale: 0, rent: 1 };
 export const listed = (all: Flat[], filters: Filters) => all.filter((flat) => matches(flat, filters)).sort((a, b) => (filters.order === 'cheap' || filters.order === 'dear' ? OFFER_ORDER[a.offer] - OFFER_ORDER[b.offer] : 0) || SORT[filters.order](a, b) || a.number.localeCompare(b.number));
 
 const same = (one: [number, number], two: [number, number]) => one[0] === two[0] && one[1] === two[1];
-/** Number of narrowed criteria, for the badge of the filter button. */
 export function countFilters(filters: Filters): number {
   return [filters.offer !== 'all', filters.rooms.length, !same(filters.area, AREA), filters.price, !same(filters.floors, [0, TOP]), filters.side, filters.outdoor.length, filters.finished, filters.all].filter(Boolean).length;
 }
@@ -64,7 +62,6 @@ export function toQuery(filters: Filters): string {
   const text = query.toString();
   return text ? `?${text}` : '';
 }
-/** Reads the address and ignores everything that makes no sense. */
 export function fromQuery(text: string): Filters {
   const query = new URLSearchParams(text);
   const pair = (name: string, [low, high]: [number, number]): [number, number] | null => {

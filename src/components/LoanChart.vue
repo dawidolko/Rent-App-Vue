@@ -6,7 +6,6 @@ import { usePage } from '../lib/page.ts';
 const props = defineProps<{ years: LoanYear[]; bare?: boolean }>();
 const { t, money } = usePage();
 const top = computed(() => Math.max(...props.years.map((item) => item.interest + item.capital), 1));
-/** Round numbers for the two lines of the scale. */
 const step = computed(() => { const rough = top.value / 2.4; const power = 10 ** Math.floor(Math.log10(rough)); return [1, 2, 2.5, 5, 10].map((item) => item * power).filter((item) => item <= rough).at(-1)!; });
 const lines = computed(() => [1, 2, 3, 4].map((item) => item * step.value).filter((value) => value < top.value));
 const at = ref<number | null>(null);

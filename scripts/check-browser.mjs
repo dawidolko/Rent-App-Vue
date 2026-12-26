@@ -3,6 +3,7 @@
  * scroll, small touch targets, console errors, requests to other servers, accessibility faults (axe-core) and slow or jumping pages.
  * Usage: npm run build, then PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROME=/path/to/chrome AXE=/path/to/axe.min.js npm run test:browser
  * The three tools are not dependencies of the site, so the workflow does not run this file.
+ * The upper floor is chosen on the picture itself, the next one with the button of the lift.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -71,7 +72,6 @@ for (const [device, options] of [['desktop', DESKTOP], ['phone', PHONE]]) {
   const phone = device === 'phone';
   await check(`${device}: from the building to a flat`, options, async (page) => {
     await go(page, '/');
-    // The upper floor is chosen on the picture itself, the next one with the button of the lift.
     await page.locator('.scene .floor').nth(4).locator('.glass:not(.plain)').first().dispatchEvent('click');
     await page.waitForTimeout(500);
     const summary = page.locator(phone ? 'dialog[open] .summary' : '.panel .summary');
@@ -206,7 +206,6 @@ await check('notice about a new version', DESKTOP, async (page) => {
 
 for (const path of ['/', '/flats/', '/guides/costs-of-buying-a-flat-in-poland/']) await check(`speed of ${path}`, PHONE, async (page, context) => {
   const client = await context.newCDPSession(page);
-  // The slow phone profile of Lighthouse: 1.6 Mbit/s, 150 ms, processor four times slower.
   await client.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 128, uploadThroughput: 750 * 128 });
   await client.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await page.addInitScript(() => {

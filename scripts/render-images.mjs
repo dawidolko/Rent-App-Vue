@@ -4,6 +4,10 @@
  * The pictures of shared links (public/og) are not drawn here:
  * standard/share in github.com/dawidolko/dawidolko photographs the pages and adds the band.
  * The browser and Pillow are not dependencies of the site, so the workflow does not run this file.
+ * inner: A maskable icon fills the square, and its drawing keeps to the middle, because the phone cuts the
+ * shape.
+ * demo: The demonstration: floors lift off one after another, a flat is chosen, the sun moves, the page of
+ * the flat opens.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -18,7 +22,6 @@ const base = 'http://localhost:4176';
 const server = await serve(4176);
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 const folder = mkdtempSync(join(tmpdir(), 'rentapp-'));
-/** Pillow makes smaller files than the browser does. */
 const save = (from, to, quality = 82, width = 0) => execFileSync(process.env.PYTHON ?? 'python3', ['-c', `
 import sys
 from PIL import Image
@@ -34,7 +37,6 @@ if (wants('icons')) {
   const page = await browser.newPage({ viewport: { width: 512, height: 512 } });
   const draw = async (target, size, { full = false } = {}) => {
     const svg = readFileSync('public/favicon.svg', 'utf8');
-    // A maskable icon fills the square, and its drawing keeps to the middle, because the phone cuts the shape.
     const inner = full ? svg.replace(' rx="4"', '').replace(/(<path.*)<\/svg>/, '<g transform="translate(4.8 4.8) scale(0.7)">$1</g></svg>') : svg;
     await page.setContent(`<style>body{margin:0}svg{display:block;width:512px;height:512px}</style>${inner}`);
     const file = join(folder, 'icon.png');
@@ -68,7 +70,6 @@ if (wants('docs')) {
     await context.close();
   }
 
-  // The banner: the name beside the building with one floor open.
   const banner = await browser.newPage({ viewport: { width: 1600, height: 500 }, ...quiet });
   await banner.goto(`${base}/#floor-3`);
   await banner.waitForTimeout(700);
@@ -95,7 +96,6 @@ if (wants('docs')) {
     await page.close();
   }
 
-  // The demonstration: floors lift off one after another, a flat is chosen, the sun moves, the page of the flat opens.
   const demo = await browser.newPage({ viewport: { width: 1280, height: 800 }, ...quiet });
   const frames = [];
   const frame = async (time) => { const file = join(folder, `frame-${frames.length}.png`); await demo.waitForTimeout(250); await demo.screenshot({ path: file }); frames.push([file, time]); };

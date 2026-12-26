@@ -1,4 +1,12 @@
-/* The other pages: lists and cards, one flat, comparison, calculator, guides. */
+/* The other pages: lists and cards, one flat, comparison, calculator, guides.
+   .comparetable: Two flats fit beside each other when the name of a row stands above its values. The roles in
+   the table keep it a table.
+   @media (max-width: 599px): On a phone a flat is a row: the plan on the left, the words beside it, so that
+   several fit on one screen.
+   .flatcard .factline li:last-child: The floor gets its own line on every card, so no dot is left hanging at
+   the end of a line.
+   @media (max-width: 350px): The narrowest phones: the state and two 44 px buttons need the room the plan
+   has. */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr)); gap: 40px 24px; }
 .cards.even { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .flatcard { position: relative; display: grid; align-content: start; gap: 4px; }
@@ -251,7 +259,6 @@ i.interest { background: var(--interest); }
   .suntotal { display: block; }
   .suntotal > * { display: block; }
   .guidetool.plan, .guidetool.costs { margin-inline: -20px; padding: 16px 20px; }
-  /* Two flats fit beside each other when the name of a row stands above its values. The roles in the table keep it a table. */
   .comparetable { min-width: calc(var(--count) * 156px); }
   .comparetable, .comparetable :is(thead, tbody) { display: block; }
   .comparetable tr { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
@@ -263,7 +270,6 @@ i.interest { background: var(--interest); }
   .comparetable td small { display: table; margin: 0; }
 }
 @media (max-width: 599px) { .notice a { margin-left: 32px; } }
-/* On a phone a flat is a row: the plan on the left, the words beside it, so that several fit on one screen. */
 @media (max-width: 599px) {
   .cards, .cards.even { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .flatcard { grid-template-columns: 116px minmax(0, 1fr); column-gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -274,12 +280,10 @@ i.interest { background: var(--interest); }
   .flatcard :is(h2, h3) { font-size: 1.1875rem; }
   .flatcard .price strong { font-size: 1.25rem; }
   .flatcard .factline { font-size: 1rem; }
-  /* The floor gets its own line on every card, so no dot is left hanging at the end of a line. */
   .flatcard .factline li:last-child { flex-basis: 100%; }
   .flatcard .factline li:nth-last-child(2)::after { display: none; }
 }
 
-/* The narrowest phones: the state and two 44 px buttons need the room the plan has. */
 @media (max-width: 350px) {
   .flatcard { grid-template-columns: 92px minmax(0, 1fr); column-gap: 12px; }
 }

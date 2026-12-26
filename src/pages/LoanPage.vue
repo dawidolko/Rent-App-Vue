@@ -1,4 +1,5 @@
-<!-- The mortgage calculator: the visitor's numbers, the result, a chart by year, the formula and one-time costs. -->
+<!-- The mortgage calculator: the visitor's numbers, the result, a chart by year, the formula and one-time costs.
+     The own money keeps its share when the price changes. -->
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import BuyingCosts from '../components/BuyingCosts.vue';
@@ -26,7 +27,6 @@ const time = (months: number) => t.loan.timeOf(Math.floor(months / 12), months %
 const tests = computed(() => [0, 1, 2, 3].map((more) => { const first = repay({ ...input.value, rate: rate.value + more, extra: 0 }).first; return { rate: rate.value + more, first, diff: first - plain.value.first }; }));
 const percent = (value: number) => `${number(value, 2)}%`;
 const month = computed(() => rate.value / 1200);
-// The own money keeps its share when the price changes.
 watch(price, (next, last) => { own.value = Math.round((own.value / last) * next / 1000) * 1000; });
 
 function remember() {

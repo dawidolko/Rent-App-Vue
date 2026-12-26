@@ -1,6 +1,7 @@
 <!--
   The building, drawn from the same data as the plans. With a floor chosen, the ones above it lift off and its flats lie open.
   The picture answers the pointer; everything it does can also be done with the buttons beside it, so it is one image for a screen reader.
+  kindOf: What a flat looks like on the picture: free for sale, free to rent, or not free.
 -->
 <script setup lang="ts">
 import { computed, ref } from 'vue';
@@ -17,7 +18,6 @@ const closed = computed(() => [...floorsDown].reverse().map((floor) => ({ floor,
 const cut = computed(() => (props.floor === null ? null : cutFloor(props.floor, props.turn)));
 const grass = computed(() => lawns(props.turn));
 
-/** What a flat looks like on the picture: free for sale, free to rent, or not free. */
 const kindOf = (id: string) => { const flat = flatById(id) as Flat; return flat.state === 'free' && (!props.shown || props.shown.includes(id)) ? flat.offer : 'other'; };
 const light = computed(() => Object.fromEntries((['south', 'north', 'east', 'west'] as Side[]).map((side) => [side, `${Math.round(18 + lightOn(side, props.sun) * 82)}%`])));
 const shade = computed(() => shadow(props.sun, props.turn, props.floor === null ? undefined : props.floor * FLOOR_HEIGHT + 1.2));

@@ -1,4 +1,5 @@
-/* Reads the finished files and fails when a page breaks a rule: titles, descriptions, one h1, both languages, links, share pictures, structured data, sitemap. */
+/* Reads the finished files and fails when a page breaks a rule: titles, descriptions, one h1, both languages, links, share pictures, structured data, sitemap.
+   An address such as /#3-02 opens a flat on the building, so it has no element of its own. */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -37,7 +38,6 @@ for (const file of files) {
   if (!/(?:invented|wymyślon)/.test(text)) fail('nothing says that the flats are invented');
   if (/(?:src|srcset)="https?:|<link rel="(?:stylesheet|preload)" href="https?:/.test(html)) fail('file from another server');
 
-  // An address such as /#3-02 opens a flat on the building, so it has no element of its own.
   for (const [, href] of html.matchAll(/ (?:href|src)="(\/[^"]*|#[^"]*)"/g)) {
     const [path, hash] = href.split('#');
     const target = path ? fileOf(path.split('?')[0]) : file;

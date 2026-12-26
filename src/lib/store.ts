@@ -1,4 +1,6 @@
-/* What stays in the browser: saved flats, flats to compare, the theme. Nothing here is sent anywhere. */
+/* What stays in the browser: saved flats, flats to compare, the theme. Nothing here is sent anywhere.
+   store: Empty while the page is drawn on the server and taken over; filled by `readStore` right after.
+   toggleCompared: Adds or removes a flat; the answer is "full" when three are there already. */
 import { reactive, ref } from 'vue';
 import { flatById } from './building.ts';
 
@@ -13,7 +15,6 @@ const COMPARED = 'rentapp.compared';
 export const COMPARE_LIMIT = 3;
 const list = (key: string, most = 99) => [...new Set(load(key).split(','))].filter((id) => flatById(id)).slice(0, most);
 
-/** Empty while the page is drawn on the server and taken over; filled by `readStore` right after. */
 export const store = reactive({ saved: [] as string[], compared: [] as string[] });
 export const dark = ref(false);
 
@@ -21,7 +22,6 @@ export function readStore() {
   const read = () => { store.saved = list(SAVED); store.compared = list(COMPARED, COMPARE_LIMIT); };
   read();
   dark.value = document.documentElement.dataset.theme === 'dark';
-  // Another tab of the site changed the lists.
   addEventListener('storage', read);
 }
 export function toggleSaved(id: string): boolean {
@@ -30,7 +30,6 @@ export function toggleSaved(id: string): boolean {
   save(SAVED, store.saved.join(','));
   return on;
 }
-/** Adds or removes a flat; the answer is "full" when three are there already. */
 export function toggleCompared(id: string): 'added' | 'removed' | 'full' {
   if (store.compared.includes(id)) { setCompared(store.compared.filter((item) => item !== id)); return 'removed'; }
   if (store.compared.length >= COMPARE_LIMIT) return 'full';

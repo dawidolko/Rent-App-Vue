@@ -1,4 +1,5 @@
-/* The building as data: areas that fit the walls, plans without holes, prices that follow the rule, and names that do not cover doors. */
+/* The building as data: areas that fit the walls, plans without holes, prices that follow the rule, and names that do not cover doors.
+   top: The sun stands in the south, so the shadow falls to the north, which is up on the picture. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEPTH, drawnWidth, FLAT_DEPTH, flatById, flats, furnitureOf, monthly, openingsOf, outdoorOf, priceForMetre, roomsOf, widthOf, type Point } from '../src/lib/building.ts';
@@ -88,7 +89,6 @@ test('an open floor has a tile for each of its flats', () => {
 
 test('there is no shadow at night, and a lower house throws a shorter one', () => {
   assert.equal(shadow({ height: -3, azimuth: 20 }, false), '');
-  // The sun stands in the south, so the shadow falls to the north, which is up on the picture.
   const top = (path: string) => Math.min(...path.slice(1, -1).split('L').map((point) => Number(point.split(' ')[1])));
   const sun = { height: 40, azimuth: 180 };
   assert.ok(top(shadow(sun, false)) < top(shadow(sun, false, 4)));

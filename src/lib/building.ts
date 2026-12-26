@@ -1,6 +1,18 @@
 /*
  * The building as data: every room is a shape in metres, and areas, plans, the drawing of the house and prices follow from it.
  * x runs east and y runs north from the south-west corner; a floor is 30 by 14 metres. Everything here is invented.
+ * Gap: A door or an opening in a wall. In a wall along the facade `at` is the depth and from/to run along it;
+ * in a cross wall the other way round.
+ * TYPES: Local coordinates of a flat: u runs along the facade from the living room, v runs from the windows
+ * to the corridor.
+ * Place: Where a flat stands on its floor. A mirrored flat has its living room at the east end.
+ * OFFERS: One letter for a flat, in the order of the numbers. Sale: S free, s reserved, x sold. Rent: R free,
+ * r reserved, o let.
+ * price: Whole price for a flat for sale, monthly rent for a flat to rent, in zloty.
+ * weeks: Weeks until the keys; 0 means now. There are no dates, so the example never gets old.
+ * cornerOf: The end of the building at which the living room stands, or nothing for a flat in the middle.
+ * drawnWidth: Width of the drawing of a flat with its walls; a roof terrace lies beside the flat and makes it
+ * wider.
  */
 export type Point = [x: number, y: number];
 export type RoomKind = 'living' | 'studio' | 'bedroom' | 'kitchen' | 'hall' | 'bath' | 'wc' | 'storage';
@@ -12,7 +24,6 @@ export type Outdoor = 'balcony' | 'garden' | 'terrace';
 export type FurnitureKind = 'bed' | 'sofa' | 'table' | 'counter' | 'tub' | 'shower' | 'toilet' | 'basin' | 'wardrobe' | 'desk';
 
 interface RoomDef { kind: RoomKind; shape: Point[] }
-/** A door or an opening in a wall. In a wall along the facade `at` is the depth and from/to run along it; in a cross wall the other way round. */
 interface Gap { wall: 'along' | 'across'; at: number; from: number; to: number; open?: boolean }
 interface Thing { kind: FurnitureKind; box: [u: number, v: number, w: number, h: number] }
 interface TypeDef { width: number; rooms: RoomDef[]; doors: Gap[]; windows: [from: number, to: number][]; things: Thing[]; outside: [from: number, to: number] }
@@ -23,16 +34,12 @@ export const FLAT_DEPTH = 6.2;
 export const FLOOR_HEIGHT = 3;
 export const FLOORS = 7;
 export const TOP = FLOORS - 1;
-/** Stairs and lift, on the north side of the corridor. */
 export const CORE: [x0: number, x1: number] = [13.2, 18];
-/** The top floor is narrower; the rest of the roof is terraces. */
 export const TOP_SPAN: [x0: number, x1: number] = [4, 26];
-/** Half of a partition wall is taken from each side of a room. */
 const WALL = 0.06;
 
 const box = (u0: number, v0: number, u1: number, v1: number): Point[] => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
 
-/* Local coordinates of a flat: u runs along the facade from the living room, v runs from the windows to the corridor. */
 const TYPES: Record<FlatType, TypeDef> = {
   studio: {
     width: 5.2,
@@ -122,7 +129,6 @@ const TYPES: Record<FlatType, TypeDef> = {
 };
 const ROOMS: Record<FlatType, number> = { studio: 1, two: 2, three: 3, four: 4 };
 
-/** Where a flat stands on its floor. A mirrored flat has its living room at the east end. */
 interface Place { type: FlatType; x: number; side: 'south' | 'north'; mirror: boolean }
 const TYPICAL: Place[] = [
   { type: 'three', x: 0, side: 'south', mirror: false },
@@ -138,15 +144,12 @@ const PENTHOUSE: Place[] = [
 ];
 const placesOn = (floor: number) => (floor === TOP ? PENTHOUSE : floor === 0 ? TYPICAL.slice(0, 4) : TYPICAL);
 
-/* One letter for a flat, in the order of the numbers. Sale: S free, s reserved, x sold. Rent: R free, r reserved, o let. */
 const OFFERS = ['SxRS', 'xRSoxR', 'SxRSxr', 'RSxSRx', 'SsxRSS', 'xSRSxS', 'Sx'];
 const LETTERS: Record<string, [Offer, State]> = { S: ['sale', 'free'], s: ['sale', 'reserved'], x: ['sale', 'taken'], R: ['rent', 'free'], r: ['rent', 'reserved'], o: ['rent', 'taken'] };
 
 export interface Room { kind: RoomKind; shape: Point[]; area: number; centre: Point }
 export interface Flat {
-  /** Address part and key, for example 3-04. */
   id: string;
-  /** Number on the door, for example 3.04. */
   number: string;
   floor: number;
   index: number;
@@ -155,25 +158,20 @@ export interface Flat {
   area: number;
   offer: Offer;
   state: State;
-  /** Whole price for a flat for sale, monthly rent for a flat to rent, in zloty. */
   price: number;
-  /** Monthly payment for the building, on top of the rent or after buying. */
   fee: number;
   sides: Side[];
   outdoor: Outdoor;
   outdoorArea: number;
   finished: boolean;
-  /** Weeks until the keys; 0 means now. There are no dates, so the example never gets old. */
   weeks: number;
   place: Place;
 }
 
 const areaOf = (shape: Point[]) => Math.abs(shape.reduce((sum, [x, y], index) => { const [nx, ny] = shape[(index + 1) % shape.length]; return sum + x * ny - nx * y; }, 0)) / 2;
 const around = (shape: Point[]) => shape.reduce((sum, [x, y], index) => { const [nx, ny] = shape[(index + 1) % shape.length]; return sum + Math.abs(nx - x) + Math.abs(ny - y); }, 0);
-/** Floor area between the walls. */
 const netArea = (shape: Point[]) => Math.round((areaOf(shape) - around(shape) * WALL) * 10) / 10;
 
-/** Turns a point of the flat into a point of the floor. */
 export function locate(place: Place, [u, v]: Point): Point {
   const { width } = TYPES[place.type];
   return [place.mirror ? place.x + width - u : place.x + u, place.side === 'south' ? v : DEPTH - v];
@@ -181,21 +179,18 @@ export function locate(place: Place, [u, v]: Point): Point {
 
 export function roomsOf(flat: Pick<Flat, 'type' | 'place'>): Room[] {
   return TYPES[flat.type].rooms.map(({ kind, shape }) => {
-    // The name of an L-shaped hall goes into its wide part, by the front door.
     const label = shape.length > 4 ? [shape[0], [shape[4][0], shape[5][1]] as Point] : [shape[0], shape[2]];
     const centre: Point = [(label[0][0] + label[1][0]) / 2, (label[0][1] + label[1][1]) / 2];
     return { kind, shape: shape.map((point) => locate(flat.place, point)), area: netArea(shape), centre: locate(flat.place, centre) };
   });
 }
 
-/** The end of the building at which the living room stands, or nothing for a flat in the middle. */
 const cornerOf = (place: Place, floor: number): Side | undefined => {
   const [west, east] = floor === TOP ? TOP_SPAN : [0, WIDTH];
   if (!place.mirror && place.x === west) return 'west';
   if (place.mirror && place.x + TYPES[place.type].width === east) return 'east';
   return undefined;
 };
-/** Window in the end wall of a corner flat, as a depth from the facade. */
 export const SIDE_WINDOW: [number, number] = [1.1, 2.9];
 
 export interface Opening { a: Point; b: Point; kind: 'window' | 'door' | 'open' | 'entry' }
@@ -220,7 +215,6 @@ export function furnitureOf(flat: Pick<Flat, 'type' | 'place'>): Furniture[] {
   });
 }
 
-/** The balcony, garden or terrace as a rectangle of the floor. */
 export function outdoorOf(flat: Pick<Flat, 'type' | 'place' | 'floor'>): { from: Point; to: Point } {
   const { place, floor } = flat;
   const out = place.side === 'south' ? -1 : 1;
@@ -259,9 +253,7 @@ function build(floor: number, index: number): Flat {
 export const flats: Flat[] = OFFERS.flatMap((row, floor) => [...row].map((_, index) => build(floor, index)));
 export const flatById = (id: string) => flats.find((flat) => flat.id === id);
 export const widthOf = (flat: Pick<Flat, 'type'>) => TYPES[flat.type].width;
-/** Width of the drawing of a flat with its walls; a roof terrace lies beside the flat and makes it wider. */
 export const drawnWidth = (flat: Pick<Flat, 'type' | 'outdoor'>) => widthOf(flat) + 0.6 + (flat.outdoor === 'terrace' ? TOP_SPAN[0] : 0);
 export const floorsDown = Array.from({ length: FLOORS }, (_, index) => TOP - index);
 export const priceForMetre = (flat: Flat) => Math.round(flat.price / flat.area);
-/** What a month costs a tenant. */
 export const monthly = (flat: Flat) => flat.price + flat.fee;

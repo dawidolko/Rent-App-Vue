@@ -1,11 +1,18 @@
-<!-- The plan of one flat, drawn from its rooms in metres: walls, windows, doors, furniture and, when there is room, names and sizes. North is up. -->
+<!-- The plan of one flat, drawn from its rooms in metres: walls, windows, doors, furniture and, when there is room, names and sizes. North is up.
+     props: `scale` is the width of the drawing in metres; the same number for several plans makes them
+     comparable.
+     inward: Doors open into the rooms, away from the hall; the front door opens into the hall. `inward`
+     points from the corridor to the windows.
+     leaf: A door leaf and the quarter circle it draws while it opens.
+     names: Names of the rooms, each where it covers the least. The width of a word is close to half of its
+     height for every letter.
+     spaces: An L-shaped hall is two rectangles: the part by the front door and the way to the rooms. -->
 <script setup lang="ts">
 import { computed } from 'vue';
 import { DEPTH, FLAT_DEPTH, furnitureOf, openingsOf, outdoorOf, roomsOf, widthOf, type Flat, type Point } from '../lib/building.ts';
 import { labelSpot, type Box } from '../lib/label.ts';
 import { usePage } from '../lib/page.ts';
 
-/** `scale` is the width of the drawing in metres; the same number for several plans makes them comparable. */
 const props = defineProps<{ flat: Flat; detail?: boolean; scale?: number; bare?: boolean; start?: boolean }>();
 const { t, number, area } = usePage();
 
@@ -41,17 +48,14 @@ const openings = computed(() => openingsOf(props.flat));
 const things = computed(() => furnitureOf(props.flat));
 const outer = computed(() => { const { x0, x1, y0, y1 } = frame.value; return shape([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]); });
 
-/** The point where the edge of an open door stands. */
 function tipOf({ a, b }: { a: Point; b: Point }, entry: boolean): Point {
   const width = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const along = a[1] === b[1];
-  // Doors open into the rooms, away from the hall; the front door opens into the hall. `inward` points from the corridor to the windows.
   const inward = south.value ? -1 : 1;
   const facadeBand = Math.abs(a[1] - (south.value ? 4 : DEPTH - 4)) < 0.01;
   const away = along ? (entry || facadeBand ? inward : -inward) : props.flat.place.mirror ? -1 : 1;
   return along ? [a[0], a[1] + away * width] : [a[0] + away * width, a[1]];
 }
-/** A door leaf and the quarter circle it draws while it opens. */
 function leaf(gap: { a: Point; b: Point }, entry: boolean): string {
   const { a, b } = gap;
   const width = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -63,14 +67,12 @@ const around = (points: Point[]): Box => {
   const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)];
   return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
 };
-/** Names of the rooms, each where it covers the least. The width of a word is close to half of its height for every letter. */
 const names = computed(() => {
   if (!props.detail) return [];
   const doors = openings.value.filter((gap) => gap.kind === 'door' || gap.kind === 'entry').map((gap) => around([gap.a, gap.b, tipOf(gap, gap.kind === 'entry')]));
   return rooms.value.map((room) => {
     const name = t.roomShort[room.kind];
     const tiny = room.area < 6;
-    // An L-shaped hall is two rectangles: the part by the front door and the way to the rooms.
     const spaces = room.shape.length > 4 ? [around([room.shape[0], [room.shape[4][0], room.shape[5][1]]]), around([room.shape[1], [room.shape[4][0], room.shape[3][1]]])] : [around(room.shape)];
     const [x, y] = labelSpot(spaces, { w: Math.max(name.length, 4) * (tiny ? 0.15 : 0.2), h: tiny ? 0.62 : 0.8 }, things.value, doors);
     return { name, tiny, x, y: -y, area: room.area };

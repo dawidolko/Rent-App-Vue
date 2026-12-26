@@ -23,7 +23,6 @@ function change(next: Filters) {
   history.replaceState(null, '', location.pathname + toQuery(next));
 }
 const clear = () => change({ ...NO_FILTERS, order: filters.value.order });
-/** The filters that are on, in words, each with what removes it. */
 const active = computed(() => {
   const now = filters.value;
   const list: { text: string; off: Partial<Filters> }[] = [];

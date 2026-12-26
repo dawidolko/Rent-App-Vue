@@ -1,4 +1,5 @@
-<!-- A select with its own list: a button that names the choice and a popup used with the arrows, Home, End and letters. -->
+<!-- A select with its own list: a button that names the choice and a popup used with the arrows, Home, End and letters.
+     Lined up with the start of the button, or with its end where the list would leave the screen. -->
 <script setup lang="ts" generic="T extends string">
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 import AppIcon from './AppIcon.vue';
@@ -20,7 +21,6 @@ function place() {
   const up = list.scrollHeight > below && box.top > below;
   list.style.maxHeight = `${Math.max(160, Math.min(up ? box.top - 16 : below, 400))}px`;
   const width = list.offsetWidth;
-  // Lined up with the start of the button, or with its end where the list would leave the screen.
   list.style.left = `${Math.max(8, box.left + width > innerWidth - 8 ? box.right - width : box.left)}px`;
   list.style.top = up ? 'auto' : `${box.bottom + 4}px`;
   list.style.bottom = up ? `${innerHeight - box.top + 4}px` : 'auto';

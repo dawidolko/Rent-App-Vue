@@ -1,18 +1,28 @@
 /*
  * Draws the building from its data: turns metres into points of an SVG and gives back the paths of every floor.
  * The view is from above, from the south-east; `turn` looks from the opposite corner, so that the north flats can be seen too.
+ * CUT: Height of the walls that stay when the floors above are lifted off.
+ * viewBox: The frame of the picture. A still picture of a low floor loses the empty sky of the floors that
+ * were lifted off.
+ * outline: The outline of a floor. The top floor is narrower and has only the stairs on the north side.
+ * sideOf: Which way a wall looks, for an outline drawn from the south-west corner along the south side.
+ * other: Windows that belong to no flat: the staircase, the ends of the corridor, the entrance and the
+ * bicycle room.
+ * cutFloor: The chosen floor with everything above it lifted off: tiles of the flats and walls cut a little
+ * above the knee.
+ * lines: Every wall once, with its doors and windows left out, sorted from the far corner to the near one.
+ * Corners of other rooms on this wall split it as well, so that the same piece is never drawn twice.
+ * shadow: The shadow of the house on the ground, as tall as it stands now: its outline and the same outline
+ * moved away from the sun.
  */
 import { CORE, DEPTH, FLAT_DEPTH, FLOOR_HEIGHT, flats, openingsOf, outdoorOf, roomsOf, TOP, TOP_SPAN, WIDTH, type Point, type Side } from './building.ts';
 
 const SCALE = 20;
-/** One metre along the front, into the depth and up, on the screen. */
 const ALONG: Point = [0.93, 0.21];
 const DEEP: Point = [0.53, -0.37];
 const UP = 0.9;
-/** Height of the walls that stay when the floors above are lifted off. */
 const CUT = 1.15;
 const FRAME = [-128, -556, 980, 772];
-/** The frame of the picture. A still picture of a low floor loses the empty sky of the floors that were lifted off. */
 export const viewBox = (floor: number | null, still: boolean) => {
   const [x, y, w, h] = FRAME;
   const empty = still && floor !== null ? (TOP - floor) * FLOOR_HEIGHT * UP * SCALE : 0;
@@ -28,19 +38,16 @@ export function project([x, y, z]: Spot, turn: boolean): Point {
 const round = (value: number) => Math.round(value * 10) / 10;
 export const path = (spots: Spot[], turn: boolean) => `M${spots.map((spot) => project(spot, turn).map(round).join(' ')).join('L')}Z`;
 
-/** A standing rectangle between two points of the floor. */
 const wall = ([ax, ay]: Point, [bx, by]: Point, z0: number, z1: number): Spot[] => [[ax, ay, z0], [bx, by, z0], [bx, by, z1], [ax, ay, z1]];
 const flat3 = (points: Point[], z: number): Spot[] => points.map(([x, y]) => [x, y, z]);
 const rect = (x0: number, y0: number, x1: number, y1: number): Point[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 const nearer = ([x, y]: Point, turn: boolean) => (turn ? WIDTH - x : x) * ALONG[1] + (turn ? DEPTH - y : y) * DEEP[1];
 
-/** The outline of a floor. The top floor is narrower and has only the stairs on the north side. */
 export function outline(floor: number): Point[] {
   if (floor < TOP) return rect(0, 0, WIDTH, DEPTH);
   const back = FLAT_DEPTH + 1.6;
   return [[TOP_SPAN[0], 0], [TOP_SPAN[1], 0], [TOP_SPAN[1], back], [CORE[1], back], [CORE[1], DEPTH], [CORE[0], DEPTH], [CORE[0], back], [TOP_SPAN[0], back]];
 }
-/** Which way a wall looks, for an outline drawn from the south-west corner along the south side. */
 function sideOf([ax, ay]: Point, [bx, by]: Point): Side {
   if (ay === by) return bx > ax ? 'south' : 'north';
   return by > ay ? 'east' : 'west';
@@ -51,7 +58,6 @@ export interface WallShape { side: Side; d: string }
 export interface GlassShape { id: string; side: Side; d: string }
 export interface FloorShape { walls: WallShape[]; bands: string; glass: GlassShape[]; plain: string; roof: string; edge: string; balconies: { slab: string; rail: string }[] }
 
-/** A closed floor: walls, windows of each flat as one shape, balconies. */
 export function closedFloor(floor: number, turn: boolean): FloorShape {
   const z = floor * FLOOR_HEIGHT;
   const visible = seen(turn);
@@ -83,7 +89,6 @@ export function closedFloor(floor: number, turn: boolean): FloorShape {
       balconies.push({ slab, rail });
     }
   }
-  // Windows that belong to no flat: the staircase, the ends of the corridor, the entrance and the bicycle room.
   const other: [Point, Point, number, number][] = [];
   if (turn) {
     if (floor > 0) other.push([[CORE[0] + 1.4, DEPTH], [CORE[1] - 1.4, DEPTH], 0.5, 2.5]);
@@ -98,7 +103,6 @@ export function closedFloor(floor: number, turn: boolean): FloorShape {
 
 export interface CutShape { slab: string; sides: WallShape[]; tiles: { id: string; d: string; label: Point }[]; common: string; outdoors: { id: string; d: string; kind: string }[]; walls: { d: string; top: string; low: boolean }[] }
 
-/** The chosen floor with everything above it lifted off: tiles of the flats and walls cut a little above the knee. */
 export function cutFloor(floor: number, turn: boolean): CutShape {
   const z = floor * FLOOR_HEIGHT + 0.05;
   const points = outline(floor);
@@ -119,7 +123,6 @@ export function cutFloor(floor: number, turn: boolean): CutShape {
     return { id: flat.id, kind: flat.outdoor, d: path(flat3(rect(Math.min(from[0], to[0]), Math.min(from[1], to[1]), Math.max(from[0], to[0]), Math.max(from[1], to[1])), z), turn) };
   });
 
-  // Every wall once, with its doors and windows left out, sorted from the far corner to the near one.
   const lines: { a: Point; b: Point; low: boolean }[] = [];
   const gaps: { a: Point; b: Point; window: boolean }[] = here.flatMap((flat) => openingsOf(flat).map((item) => ({ a: item.a, b: item.b, window: item.kind === 'window' })));
   if (floor < TOP) gaps.push({ a: [WIDTH, 6.6], b: [WIDTH, 7.4], window: true }, { a: [0, 6.6], b: [0, 7.4], window: true });
@@ -135,7 +138,6 @@ export function cutFloor(floor: number, turn: boolean): CutShape {
     const cuts = gaps.filter((gap) => (vertical ? gap.a[0] === gap.b[0] && Math.abs(gap.a[0] - fixed) < 0.01 : gap.a[1] === gap.b[1] && Math.abs(gap.a[1] - fixed) < 0.01))
       .map((gap) => ({ window: gap.window, span: (vertical ? [gap.a[1], gap.b[1]] : [gap.a[0], gap.b[0]]).sort((a, b) => a - b) }));
     for (const { span } of cuts) for (const mark of span) if (mark > from && mark < to) marks.add(mark);
-    // Corners of other rooms on this wall split it as well, so that the same piece is never drawn twice.
     for (const other of shapes) for (const corner of other) if (Math.abs((vertical ? corner[0] : corner[1]) - fixed) < 0.01) { const mark = vertical ? corner[1] : corner[0]; if (mark > from && mark < to) marks.add(mark); }
     const sorted = [...marks].sort((a, b) => a - b);
     for (let step = 0; step < sorted.length - 1; step += 1) {
@@ -164,7 +166,6 @@ export const lawns = (turn: boolean) => flats.filter((flat) => flat.floor === 0)
 });
 export const walk = (turn: boolean) => path(flat3(rect(14.4, DEPTH, 16.8, DEPTH + 5.4), 0.02), turn) + path(flat3(rect(1, DEPTH + 0.6, 12.4, DEPTH + 3), 0.02), turn);
 
-/** The shadow of the house on the ground, as tall as it stands now: its outline and the same outline moved away from the sun. */
 export function shadow(sun: { azimuth: number; height: number }, turn: boolean, tall = TOP * FLOOR_HEIGHT): string {
   if (sun.height <= 1) return '';
   const length = Math.min(26, tall / Math.tan((sun.height * Math.PI) / 180));

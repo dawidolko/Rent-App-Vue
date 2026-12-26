@@ -1,4 +1,6 @@
-<!-- Up to three flats side by side, their plans at one scale. The address names them, so a comparison can be sent. -->
+<!-- Up to three flats side by side, their plans at one scale. The address names them, so a comparison can be sent.
+     mark: The mark for the lowest price or the largest room; nothing when all are equal or when prices have
+     no common scale. -->
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import CrumbTrail from '../components/CrumbTrail.vue';
@@ -30,7 +32,6 @@ const ROWS: Row[] = [
   { id: 'finish', show: (flat) => t.finish[flat.offer][flat.finished ? 'yes' : 'no'] },
   { id: 'keys', show: (flat) => t.weeks(flat.weeks) },
 ];
-/** The mark for the lowest price or the largest room; nothing when all are equal or when prices have no common scale. */
 function mark(row: Row, flat: Flat): string {
   if (!row.value || chosen.value.length < 2 || (row.money && mixed.value)) return '';
   const values = chosen.value.map(row.value);

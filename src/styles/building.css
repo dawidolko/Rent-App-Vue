@@ -51,7 +51,6 @@
 .doorplate.other text { fill: var(--soft); }
 .doorplate.chosen text { fill: var(--paper); }
 
-/* The mark of a lit window beside words. */
 i.pane, .state .pane { display: inline-block; flex: none; width: 12px; height: 14px; border: 1.5px solid currentcolor; background: linear-gradient(var(--paper), var(--paper)) center / 1.5px 100% no-repeat; }
 .sale > .pane { color: var(--sale); background-color: currentcolor; }
 .rent > .pane { color: var(--rent); background-color: currentcolor; }
@@ -119,7 +118,6 @@ i.pane, .state .pane { display: inline-block; flex: none; width: 12px; height: 1
 .pairs dt { color: var(--soft); }
 .pairs dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
 
-/* The plan of a flat. Sizes inside the drawing are metres. */
 .plan { width: 100%; height: auto; }
 .room { fill: var(--paper); }
 .room:is(.bath, .wc) { fill: color-mix(in oklab, var(--rent) 12%, var(--paper)); }

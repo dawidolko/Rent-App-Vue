@@ -1,4 +1,7 @@
-/* The frame of the page: header, menu, note about the demonstration, breadcrumbs, footer. */
+/* The frame of the page: header, menu, note about the demonstration, breadcrumbs, footer.
+   .install: The install button appears only where the browser can install the site.
+   .a11yp__toggle: The round buttons of the shared widgets float only where they cannot cover the text.
+   Elsewhere the header and the footer lead to the same things. */
 .head { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color 0.16s; }
 .head.edge { border-color: var(--line); }
 .headrow { display: flex; align-items: center; gap: 40px; height: 72px; }
@@ -35,7 +38,6 @@
 .megaend { grid-column: 1 / -1; display: flex; gap: 32px; padding-top: 12px; border-top: 1px solid var(--line); }
 .megaend a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 500; }
 
-/* Pictures in the menu and on the guide cards: the tools themselves, small. */
 .toolpicture { display: grid; place-items: center; overflow: hidden; padding: 8px; background: var(--sky); border-radius: var(--radius); }
 .toolpicture .plan { width: 100%; height: 100%; min-height: 0; }
 .toolpicture.compare { grid-template-columns: 1fr 1fr; gap: 4px; }
@@ -76,11 +78,9 @@
 .foot li a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--soft); text-decoration: none; }
 .foot li a:hover { color: var(--ink); text-decoration: underline; }
 .footend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px 28px; color: var(--soft); }
-/* The install button appears only where the browser can install the site. */
 .install { display: none; }
 [data-pwa='prompt'] .install, [data-pwa='ios'] .install { display: block; }
 
-/* The round buttons of the shared widgets float only where they cannot cover the text. Elsewhere the header and the footer lead to the same things. */
 .a11yp__toggle, .supb { display: none !important; }
 .a11yp .a11yp__panel { bottom: 0; max-height: calc(100dvh - 32px); }
 @media (min-width: 1560px) {

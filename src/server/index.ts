@@ -1,4 +1,8 @@
-/* The build side of the site: the list of all pages in both languages with what search engines read, and the function that draws a page. */
+/* The build side of the site: the list of all pages in both languages with what search engines read, and the function that draws a page.
+   The invented flats can be opened and shared, but they are not offers, so search engines are asked to leave
+   them out.
+   renderDocument: The complete document. `assets` are the tags of the styles and scripts, which differ
+   between development and the build. */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToString } from '@vue/server-renderer';
@@ -57,7 +61,6 @@ const META: Record<Locale, Record<'home' | 'flats' | 'compare' | 'saved' | 'loan
   },
 };
 
-/* The guides: Markdown with headings that can be linked to. */
 const slug = (text: string) => text.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export function guideBody(locale: Locale, id: GuideId): string {
   const source = readFileSync(join(process.cwd(), 'src/content/guides', locale, `${id}.md`), 'utf8');
@@ -94,7 +97,6 @@ function pagesOf(locale: Locale): PageDef[] {
       };
     }),
     page('about', { jsonLd: [{ '@type': 'AboutPage', name: t.about.title, url: url(pathOf(locale, { page: 'about' })), inLanguage: locale, author: maker }, crumbs(locale, [t.nav.about, { page: 'about' }])] }),
-    // The invented flats can be opened and shared, but they are not offers, so search engines are asked to leave them out.
     ...flats.map((flat): PageDef => ({
       locale, view: { page: 'flat', id: flat.id }, path: pathOf(locale, { page: 'flat', id: flat.id }), noindex: true, picture: `${locale}-flats`, pictureAlt: META[locale].flats.title.replace(/ \| Rent App$/, ''), lastmod: LAST, jsonLd: [],
       title: `${t.flat} ${flat.number}, ${t.type[flat.type].toLowerCase()} | Rent App`,
@@ -107,7 +109,6 @@ export const missing: PageDef = { path: '/404.html', locale: 'en', view: { page:
 
 const mark = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
-/** The complete document. `assets` are the tags of the styles and scripts, which differ between development and the build. */
 export async function renderDocument(page: PageDef, assets: string, policy: string, themeScript: string): Promise<string> {
   const { locale, view } = page;
   const body = view.page === 'guide' ? guideBody(locale, view.id) : '';
